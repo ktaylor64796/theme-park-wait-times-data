@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Are the Odds You'll Wait an Hour for a Theme Park Ride?</title>
+<style>
+:root{
+  /* Action Network palette. Swap these three for the exact brand hex values. */
+  --an-navy:#0B1B2B;
+  --an-green:#00B15E;
+  --an-green-deep:#008C4A;
+
+  --ink:#12202E;
+  --body:#2C3A47;
+  --muted:#6B7A88;
+  --line:#E2E8ED;
+  --wash:#F5F8FA;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--white);color:var(--body);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px 96px}
+h1{color:var(--an-navy);font-size:2.5rem;line-height:1.15;letter-spacing:-0.02em;margin:0 0 28px}
+h1:after{content:"";display:block;width:72px;height:5px;background:var(--an-green);margin-top:20px}
+h2{
+  color:var(--an-navy);font-size:1.35rem;line-height:1.25;letter-spacing:-0.01em;
+  text-transform:uppercase;margin:56px 0 8px;padding-bottom:10px;
+  border-bottom:3px solid var(--an-green);
+}
+p{margin:0 0 20px}
+strong{color:var(--ink)}
+hr{display:none}
+a{color:var(--an-green-deep)}
+ul{margin:0 0 24px;padding:0;list-style:none}
+ul li{position:relative;padding:0 0 0 22px;margin:0 0 14px}
+ul li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--an-green);border-radius:50%}
+
+/* ---------- tables ---------- */
+.table-block{margin:8px 0 28px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0}
+thead th{
+  background:var(--an-navy);color:var(--white);text-align:left;
+  font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  padding:12px 10px;border:none;white-space:nowrap;
+}
+tbody td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:nth-child(even){background:var(--wash)}
+tbody tr:hover{background:rgba(0,177,94,.07)}
+td.rank{color:var(--an-green-deep);font-weight:700;width:38px;text-align:center}
+td.odds{font-variant-numeric:tabular-nums;font-weight:700}
+td.odds.neg{color:var(--an-green-deep)}
+td.odds.pos{color:var(--an-navy)}
+tbody td:nth-child(2){color:var(--ink);font-weight:600}
+
+/* ---------- pager ---------- */
+.pager{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 4px 0;flex-wrap:wrap;
+}
+.pager-count{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.pager-count b{color:var(--an-navy)}
+.pager-controls{display:flex;align-items:center;gap:8px}
+.pager-btn{
+  appearance:none;cursor:pointer;
+  width:38px;height:38px;line-height:1;
+  border:2px solid var(--an-navy);border-radius:4px;
+  background:var(--white);color:var(--an-navy);
+  font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .12s ease,color .12s ease,border-color .12s ease;
+}
+.pager-btn:hover:not(:disabled){background:var(--an-green);border-color:var(--an-green);color:var(--white)}
+.pager-btn:focus-visible{outline:3px solid rgba(0,177,94,.45);outline-offset:2px}
+.pager-btn:disabled{opacity:.3;cursor:default}
+.pager-dots{display:flex;gap:6px;margin:0 2px}
+.pager-dot{
+  width:8px;height:8px;border-radius:50%;border:none;padding:0;
+  background:var(--line);cursor:pointer;
+}
+.pager-dot[aria-current="true"]{background:var(--an-green)}
+.pager-all{
+  appearance:none;background:none;border:none;cursor:pointer;
+  font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--an-green-deep);padding:6px 2px;
+}
+.pager-all:hover{text-decoration:underline}
+
+/* ---------- stacked cards on mobile ---------- */
+@media (max-width:640px){
+  .wrap{padding:28px 16px 64px}
+  h1{font-size:1.9rem}
+  h2{font-size:1.15rem}
+  table thead{display:none}
+  table,table tbody,table tr,table td{display:block;width:100%}
+  table tbody tr{
+    border:1px solid var(--line);border-left:4px solid var(--an-green);
+    border-radius:4px;margin:0 0 12px;padding:6px 2px;background:var(--white);
+  }
+  table tbody tr:nth-child(even){background:var(--wash)}
+  table tbody td{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    border:none;padding:5px 12px;font-size:14px;
+  }
+  table tbody td:before{
+    content:attr(data-label);
+    color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    font-weight:700;flex:0 0 auto;
+  }
+  table tbody td.rank{
+    width:100%;text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  }
+  table tbody td:nth-child(2){font-size:16px}
+  .pager{padding-top:4px}
+}
+@media print{
+  .pager{display:none}
+  tbody tr[hidden]{display:table-row !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>What Are the Odds You'll Wait an Hour for a Theme Park Ride?</h1>
+<p>Every theme park ride is a gamble. Sure, you might race through the line for a fun, enjoyable ride. But you might just as easily spend over an hour, back to back, waiting for a ride that will be over in minutes.</p>
+<p>To find out the riskiest ride and theme park bets, we pulled wait-time records covering 49 theme parks and water parks across the six big operators, Disney, Universal, Six Flags, Cedar Fair, SeaWorld and Herschend, and calculated, for every ride and every park, how often the wait crosses the one-hour mark.</p>
+<p>Roughly 135,000 ride-days of data, tracked across a window that runs up to 212 days per attraction. Then we did the thing we always do: turned it into odds.</p>
+<p>You can see below where the odds are in your favor, and where the line is likely to win.</p>
+<hr />
+<h2>Key Findings</h2>
+<ul>
+<li>Across roughly 135,000 ride-days, a ride's all-day average wait topped 60 minutes <strong>7.0% of the time</strong>, odds of <strong>+1322</strong>, or about 1 in 14.</li>
+<li><strong>Epic Universe is the riskiest theme park on Earth.</strong> Universal's newest park sits at <strong>29.6%</strong>, meaning nearly one in every 3.4 ride-days averages over an hour. That's almost triple the next-closest American park.</li>
+<li><strong>Tokyo DisneySea (23.6%)</strong> and <strong>Schlitterbahn New Braunfels (19.0%)</strong> round out the three worst parks in the study. Unlike Epic, DisneySea has no new-park excuse.</li>
+<li><strong>Carowinds is the safest park in America</strong>, with an hour-long average wait showing up just <strong>0.2% of the time</strong>, or once every 401 ride-days. It shares a corporate parent with Cedar Point (13.6%), which is 60 times worse.</li>
+<li><strong>Three parks never recorded a single 60-plus-minute day</strong>: Sesame Place, Frontier City and Six Flags Qiddiya City.</li>
+<li><strong>Universal is the worst operator</strong> overall at 12.4%, ahead of Disney (8.1%). <strong>Herschend is the best</strong> at 1.5% across Dollywood and Silver Dollar City.</li>
+<li><strong>Epic Universe's Mine-Cart Madness went 206-for-206.</strong> Every single tracked operating day, its full-day average wait was over an hour, the only perfect record among 1,207 attractions.</li>
+<li><strong>Tokyo DisneySea holds five of the 20 worst rides in the world</strong>, including Toy Story Mania and Soaring: Fantastic Flight, both at 99.5%.</li>
+<li><strong>The same ride can be a totally different bet depending on the park.</strong> Harry Potter and the Forbidden Journey runs at 36.3% in Beijing and 0.5% in Hollywood. Toy Story Mania is 99.5% at Tokyo DisneySea and 4.2% at Disney's Hollywood Studios.</li>
+<li><strong>Peter Pan's Flight went 0-for-424.</strong> Across 212 days at Magic Kingdom and 212 at Disneyland, its all-day average never once crossed an hour.</li>
+</ul>
+<hr />
+<h2>Theme Parks With The Highest Probability Of An Hour+ Wait</h2>
+<p>Every park in the study, worst to best. The range column is a 95% confidence interval. The narrower it is, the more you can trust the headline figure as-is.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Park</th>
+<th>Operator</th>
+<th>Ride-days</th>
+<th>Chance of 60+ min</th>
+<th>Range</th>
+<th>Odds</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="rank">1</td>
+<td>Epic Universe</td>
+<td>Universal</td>
+<td>2,693</td>
+<td>29.6%</td>
+<td>27.9-31.3%</td>
+<td class="odds pos">+238</td>
+<td>1 in 3.4</td>
+</tr>
+<tr><td class="rank">2</td>
+<td>Tokyo DisneySea</td>
+<td>Disney</td>
+<td>5,998</td>
+<td>23.6%</td>
+<td>22.6-24.7%</td>
+<td class="odds pos">+323</td>
+<td>1 in 4.2</td>
+</tr>
+<tr><td class="rank">3</td>
+<td>Schlitterbahn New Braunfels</td>
+<td>Six Flags</td>
+<td>452</td>
+<td>19.0%</td>
+<td>15.7-22.9%</td>
+<td class="odds pos">+426</td>
+<td>1 in 5.3</td>
+</tr>
+<tr><td class="rank">4</td>
+<td>Universal Studios Japan</td>
+<td>Universal</td>
+<td>5,251</td>
+<td>18.8%</td>
+<td>17.8-19.9%</td>
+<td class="odds pos">+431</td>
+<td>1 in 5.3</td>
+</tr>
+<tr><td class="rank">5</td>
+<td>Shanghai Disneyland</td>
+<td>Disney</td>
+<td>4,647</td>
+<td>14.4%</td>
+<td>13.5-15.5%</td>
+<td class="odds pos">+593</td>
+<td>1 in 6.9</td>
+</tr>
+<tr><td class="rank">6</td>
+<td>Cedar Point</td>
+<td>Cedar Fair</td>
+<td>1,555</td>
+<td>13.6%</td>
+<td>12.0-15.4%</td>
+<td class="odds pos">+637</td>
+<td>1 in 7.4</td>
+</tr>
+<tr><td class="rank">7</td>
+<td>Universal Studios Beijing</td>
+<td>Universal</td>
+<td>3,363</td>
+<td>11.5%</td>
+<td>10.4-12.6%</td>
+<td class="odds pos">+771</td>
+<td>1 in 8.7</td>
+</tr>
+<tr><td class="rank">8</td>
+<td>Tokyo Disneyland</td>
+<td>Disney</td>
+<td>6,435</td>
+<td>11.4%</td>
+<td>10.6-12.2%</td>
+<td class="odds pos">+779</td>
+<td>1 in 8.8</td>
+</tr>
+<tr><td class="rank">9</td>
+<td>Six Flags Over Texas</td>
+<td>Six Flags</td>
+<td>1,707</td>
+<td>10.8%</td>
+<td>9.5-12.4%</td>
+<td class="odds pos">+823</td>
+<td>1 in 9.2</td>
+</tr>
+<tr><td class="rank">10</td>
+<td>Epcot</td>
+<td>Disney</td>
+<td>4,337</td>
+<td>10.5%</td>
+<td>9.6-11.4%</td>
+<td class="odds pos">+855</td>
+<td>1 in 9.6</td>
+</tr>
+<tr><td class="rank">11</td>
+<td>Disney's Hollywood Studios</td>
+<td>Disney</td>
+<td>3,515</td>
+<td>9.7%</td>
+<td>8.7-10.7%</td>
+<td class="odds pos">+934</td>
+<td>1 in 10.3</td>
+</tr>
+<tr><td class="rank">12</td>
+<td>California's Great America</td>
+<td>Cedar Fair</td>
+<td>837</td>
+<td>9.3%</td>
+<td>7.5-11.5%</td>
+<td class="odds pos">+973</td>
+<td>1 in 10.7</td>
+</tr>
+<tr><td class="rank">13</td>
+<td>Islands of Adventure</td>
+<td>Universal</td>
+<td>3,657</td>
+<td>9.3%</td>
+<td>8.4-10.3%</td>
+<td class="odds pos">+976</td>
+<td>1 in 10.8</td>
+</tr>
+<tr><td class="rank">14</td>
+<td>Six Flags Fiesta Texas</td>
+<td>Six Flags</td>
+<td>1,559</td>
+<td>9.2%</td>
+<td>7.9-10.8%</td>
+<td class="odds pos">+983</td>
+<td>1 in 10.8</td>
+</tr>
+<tr><td class="rank">15</td>
+<td>Canada's Wonderland</td>
+<td>Cedar Fair</td>
+<td>1,094</td>
+<td>8.6%</td>
+<td>7.1-10.4%</td>
+<td class="odds pos">+1064</td>
+<td>1 in 11.6</td>
+</tr>
+<tr><td class="rank">16</td>
+<td>Disney California Adventure</td>
+<td>Disney</td>
+<td>4,964</td>
+<td>8.4%</td>
+<td>7.6-9.2%</td>
+<td class="odds pos">+1096</td>
+<td>1 in 12.0</td>
+</tr>
+<tr><td class="rank">17</td>
+<td>Disney Adventure World Paris</td>
+<td>Disney</td>
+<td>3,842</td>
+<td>7.5%</td>
+<td>6.7-8.3%</td>
+<td class="odds pos">+1239</td>
+<td>1 in 13.4</td>
+</tr>
+<tr><td class="rank">18</td>
+<td>Knott's Berry Farm</td>
+<td>Cedar Fair</td>
+<td>3,007</td>
+<td>7.4%</td>
+<td>6.5-8.4%</td>
+<td class="odds pos">+1255</td>
+<td>1 in 13.5</td>
+</tr>
+<tr><td class="rank">19</td>
+<td>Hong Kong Disneyland</td>
+<td>Disney</td>
+<td>4,870</td>
+<td>5.0%</td>
+<td>4.5-5.7%</td>
+<td class="odds pos">+1888</td>
+<td>1 in 19.9</td>
+</tr>
+<tr><td class="rank">20</td>
+<td>SeaWorld Orlando</td>
+<td>SeaWorld</td>
+<td>1,903</td>
+<td>4.8%</td>
+<td>3.9-5.8%</td>
+<td class="odds pos">+1991</td>
+<td>1 in 20.9</td>
+</tr>
+<tr><td class="rank">21</td>
+<td>Animal Kingdom</td>
+<td>Disney</td>
+<td>2,833</td>
+<td>4.8%</td>
+<td>4.0-5.6%</td>
+<td class="odds pos">+1999</td>
+<td>1 in 21.0</td>
+</tr>
+<tr><td class="rank">22</td>
+<td>Six Flags Great Adventure</td>
+<td>Six Flags</td>
+<td>1,195</td>
+<td>4.6%</td>
+<td>3.6-5.9%</td>
+<td class="odds pos">+2073</td>
+<td>1 in 21.7</td>
+</tr>
+<tr><td class="rank">23</td>
+<td>La Ronde (Montreal)</td>
+<td>Six Flags</td>
+<td>132</td>
+<td>4.5%</td>
+<td>2.1-9.6%</td>
+<td class="odds pos">+2100</td>
+<td>1 in 22.0</td>
+</tr>
+<tr><td class="rank">24</td>
+<td>Busch Gardens Williamsburg</td>
+<td>SeaWorld</td>
+<td>1,135</td>
+<td>4.3%</td>
+<td>3.3-5.7%</td>
+<td class="odds pos">+2216</td>
+<td>1 in 23.2</td>
+</tr>
+<tr><td class="rank">25</td>
+<td>Six Flags Great America</td>
+<td>Six Flags</td>
+<td>1,627</td>
+<td>4.1%</td>
+<td>3.3-5.2%</td>
+<td class="odds pos">+2328</td>
+<td>1 in 24.3</td>
+</tr>
+<tr><td class="rank">26</td>
+<td>Universal Studios Hollywood</td>
+<td>Universal</td>
+<td>2,750</td>
+<td>3.3%</td>
+<td>2.7-4.0%</td>
+<td class="odds pos">+2956</td>
+<td>1 in 30.6</td>
+</tr>
+<tr><td class="rank">27</td>
+<td>Kings Island</td>
+<td>Cedar Fair</td>
+<td>1,958</td>
+<td>3.0%</td>
+<td>2.3-3.9%</td>
+<td class="odds pos">+3219</td>
+<td>1 in 33.2</td>
+</tr>
+<tr><td class="rank">28</td>
+<td>Six Flags Darien Lake</td>
+<td>Six Flags</td>
+<td>394</td>
+<td>2.8%</td>
+<td>1.6-4.9%</td>
+<td class="odds pos">+3482</td>
+<td>1 in 35.8</td>
+</tr>
+<tr><td class="rank">29</td>
+<td>Silver Dollar City</td>
+<td>Herschend</td>
+<td>2,763</td>
+<td>2.6%</td>
+<td>2.1-3.3%</td>
+<td class="odds pos">+3685</td>
+<td>1 in 37.8</td>
+</tr>
+<tr><td class="rank">30</td>
+<td>Busch Gardens Tampa</td>
+<td>SeaWorld</td>
+<td>1,995</td>
+<td>2.6%</td>
+<td>2.0-3.4%</td>
+<td class="odds pos">+3737</td>
+<td>1 in 38.4</td>
+</tr>
+<tr><td class="rank">31</td>
+<td>Magic Kingdom</td>
+<td>Disney</td>
+<td>8,228</td>
+<td>2.3%</td>
+<td>2.0-2.7%</td>
+<td class="odds pos">+4185</td>
+<td>1 in 42.9</td>
+</tr>
+<tr><td class="rank">32</td>
+<td>Six Flags Magic Mountain</td>
+<td>Six Flags</td>
+<td>4,962</td>
+<td>2.2%</td>
+<td>1.9-2.7%</td>
+<td class="odds pos">+4370</td>
+<td>1 in 44.7</td>
+</tr>
+<tr><td class="rank">33</td>
+<td>Disneyland</td>
+<td>Disney</td>
+<td>8,070</td>
+<td>1.9%</td>
+<td>1.6-2.2%</td>
+<td class="odds pos">+5209</td>
+<td>1 in 53.1</td>
+</tr>
+<tr><td class="rank">34</td>
+<td>Universal Studios Florida</td>
+<td>Universal</td>
+<td>2,958</td>
+<td>1.8%</td>
+<td>1.4-2.4%</td>
+<td class="odds pos">+5378</td>
+<td>1 in 54.8</td>
+</tr>
+<tr><td class="rank">35</td>
+<td>Dorney Park</td>
+<td>Cedar Fair</td>
+<td>860</td>
+<td>1.6%</td>
+<td>1.0-2.7%</td>
+<td class="odds pos">+6043</td>
+<td>1 in 61.4</td>
+</tr>
+<tr><td class="rank">36</td>
+<td>Six Flags Discovery Kingdom</td>
+<td>Six Flags</td>
+<td>1,720</td>
+<td>1.6%</td>
+<td>1.1-2.3%</td>
+<td class="odds pos">+6270</td>
+<td>1 in 63.7</td>
+</tr>
+<tr><td class="rank">37</td>
+<td>Six Flags Over Georgia</td>
+<td>Six Flags</td>
+<td>985</td>
+<td>1.2%</td>
+<td>0.7-2.1%</td>
+<td class="odds pos">+8108</td>
+<td>1 in 82.1</td>
+</tr>
+<tr><td class="rank">38</td>
+<td>SeaWorld San Diego</td>
+<td>SeaWorld</td>
+<td>2,340</td>
+<td>1.0%</td>
+<td>0.7-1.5%</td>
+<td class="odds pos">+10074</td>
+<td>1 in 102</td>
+</tr>
+<tr><td class="rank">39</td>
+<td>Disneyland Park Paris</td>
+<td>Disney</td>
+<td>5,415</td>
+<td>1.0%</td>
+<td>0.7-1.3%</td>
+<td class="odds pos">+10117</td>
+<td>1 in 102</td>
+</tr>
+<tr><td class="rank">40</td>
+<td>SeaWorld San Antonio</td>
+<td>SeaWorld</td>
+<td>937</td>
+<td>1.0%</td>
+<td>0.5-1.8%</td>
+<td class="odds pos">+10311</td>
+<td>1 in 104</td>
+</tr>
+<tr><td class="rank">41</td>
+<td>Universal Volcano Bay</td>
+<td>Universal</td>
+<td>806</td>
+<td>0.7%</td>
+<td>0.3-1.6%</td>
+<td class="odds pos">+13333</td>
+<td>1 in 134</td>
+</tr>
+<tr><td class="rank">42</td>
+<td>Dollywood</td>
+<td>Herschend</td>
+<td>3,537</td>
+<td>0.7%</td>
+<td>0.4-1.0%</td>
+<td class="odds pos">+15278</td>
+<td>1 in 154</td>
+</tr>
+<tr><td class="rank">43</td>
+<td>Six Flags Mexico</td>
+<td>Six Flags</td>
+<td>1,625</td>
+<td>0.6%</td>
+<td>0.3-1.1%</td>
+<td class="odds pos">+16150</td>
+<td>1 in 163</td>
+</tr>
+<tr><td class="rank">44</td>
+<td>Six Flags New England</td>
+<td>Six Flags</td>
+<td>2,442</td>
+<td>0.4%</td>
+<td>0.2-0.7%</td>
+<td class="odds pos">+27033</td>
+<td>1 in 271</td>
+</tr>
+<tr><td class="rank">45</td>
+<td>Kings Dominion</td>
+<td>Cedar Fair</td>
+<td>2,068</td>
+<td>0.3%</td>
+<td>0.2-0.7%</td>
+<td class="odds pos">+29443</td>
+<td>1 in 295</td>
+</tr>
+<tr><td class="rank">46</td>
+<td>Carowinds</td>
+<td>Cedar Fair</td>
+<td>3,611</td>
+<td>0.2%</td>
+<td>0.1-0.5%</td>
+<td class="odds pos">+40022</td>
+<td>1 in 401</td>
+</tr>
+<tr><td class="rank">47</td>
+<td>Sesame Place</td>
+<td>SeaWorld</td>
+<td>595</td>
+<td>0.0%</td>
+<td>0-0.6%</td>
+<td>n/a</td>
+<td>never</td>
+</tr>
+<tr><td class="rank">48</td>
+<td>Frontier City</td>
+<td>Six Flags</td>
+<td>602</td>
+<td>0.0%</td>
+<td>0-0.6%</td>
+<td>n/a</td>
+<td>never</td>
+</tr>
+<tr><td class="rank">49</td>
+<td>Six Flags Qiddiya City</td>
+<td>Six Flags</td>
+<td>755</td>
+<td>0.0%</td>
+<td>0-0.5%</td>
+<td>n/a</td>
+<td>never</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Operators With The Highest Probability Of An Hour+ Wait</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Operator</th>
+<th>Parks</th>
+<th>Ride-days</th>
+<th>Chance of 60+ min</th>
+<th>Odds</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="rank">1</td>
+<td>Universal</td>
+<td>7</td>
+<td>21,478</td>
+<td>12.4%</td>
+<td class="odds pos">+707</td>
+</tr>
+<tr><td class="rank">2</td>
+<td>Disney</td>
+<td>12</td>
+<td>63,154</td>
+<td>8.1%</td>
+<td class="odds pos">+1140</td>
+</tr>
+<tr><td class="rank">3</td>
+<td>Cedar Fair</td>
+<td>8</td>
+<td>14,990</td>
+<td>4.6%</td>
+<td class="odds pos">+2060</td>
+</tr>
+<tr><td class="rank">4</td>
+<td>Six Flags</td>
+<td>14</td>
+<td>20,157</td>
+<td>3.6%</td>
+<td class="odds pos">+2688</td>
+</tr>
+<tr><td class="rank">5</td>
+<td>SeaWorld</td>
+<td>6</td>
+<td>8,905</td>
+<td>2.5%</td>
+<td class="odds pos">+3875</td>
+</tr>
+<tr><td class="rank">6</td>
+<td>Herschend</td>
+<td>2</td>
+<td>6,300</td>
+<td>1.5%</td>
+<td class="odds pos">+6462</td>
+</tr>
+</tbody>
+</table>
+<p>Universal is the worst bet in the industry, but read the ride-day column. Disney tracks nearly three times as many ride-days because Disney parks have three times as many things to stand in line for, and a lot of those things are boat rides that swallow thousands of people an hour. Universal's portfolio is smaller and concentrated in exactly the kind of ride that generates a queue.</p>
+<p>Herschend, meanwhile, runs Dollywood and Silver Dollar City at a combined 1.5%. If your family's tolerance for standing in the sun is low, that's your answer.</p>
+<hr />
+<h2>Rides With The Highest Probability Of An Hour+ Wait</h2>
+<p>Every attraction below is a <em>minus</em> number, meaning on the majority of its recorded days, the average wait across the full operating day was north of 60 minutes. All have at least 30 days of history, so these estimates are solid rather than ballpark.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ride</th>
+<th>Park</th>
+<th>Days</th>
+<th>Days over 60</th>
+<th>Hit rate</th>
+<th>Range</th>
+<th>Odds</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="rank">1</td>
+<td>Mine-Cart Madness</td>
+<td>Epic Universe</td>
+<td>206</td>
+<td>206</td>
+<td>100%</td>
+<td>98.2-100%</td>
+<td>off the board</td>
+</tr>
+<tr><td class="rank">2</td>
+<td>Toy Story Mania</td>
+<td>Tokyo DisneySea</td>
+<td>212</td>
+<td>211</td>
+<td>99.5%</td>
+<td>97.4-99.9%</td>
+<td class="odds neg">-21100</td>
+</tr>
+<tr><td class="rank">3</td>
+<td>Soaring: Fantastic Flight</td>
+<td>Tokyo DisneySea</td>
+<td>212</td>
+<td>211</td>
+<td>99.5%</td>
+<td>97.4-99.9%</td>
+<td class="odds neg">-21100</td>
+</tr>
+<tr><td class="rank">4</td>
+<td>Anna and Elsa's Frozen Journey</td>
+<td>Tokyo DisneySea</td>
+<td>173</td>
+<td>172</td>
+<td>99.4%</td>
+<td>96.8-99.9%</td>
+<td class="odds neg">-17200</td>
+</tr>
+<tr><td class="rank">5</td>
+<td>Journey to the Center of the Earth</td>
+<td>Tokyo DisneySea</td>
+<td>211</td>
+<td>209</td>
+<td>99.1%</td>
+<td>96.6-99.7%</td>
+<td class="odds neg">-10450</td>
+</tr>
+<tr><td class="rank">6</td>
+<td>Mario Kart: Koopa's Challenge</td>
+<td>Universal Studios Japan</td>
+<td>212</td>
+<td>208</td>
+<td>98.1%</td>
+<td>95.2-99.3%</td>
+<td class="odds neg">-5200</td>
+</tr>
+<tr><td class="rank">7</td>
+<td>Hagrid's Magical Creatures Motorbike Adventure</td>
+<td>Islands of Adventure</td>
+<td>212</td>
+<td>206</td>
+<td>97.2%</td>
+<td>94.0-98.7%</td>
+<td class="odds neg">-3433</td>
+</tr>
+<tr><td class="rank">8</td>
+<td>Mine Cart Madness</td>
+<td>Universal Studios Japan</td>
+<td>208</td>
+<td>202</td>
+<td>97.1%</td>
+<td>93.9-98.7%</td>
+<td class="odds neg">-3367</td>
+</tr>
+<tr><td class="rank">9</td>
+<td>Harry Potter and the Battle at the Ministry</td>
+<td>Epic Universe</td>
+<td>212</td>
+<td>198</td>
+<td>93.4%</td>
+<td>89.2-96.0%</td>
+<td class="odds neg">-1414</td>
+</tr>
+<tr><td class="rank">10</td>
+<td>Enchanted Tale of Beauty and the Beast</td>
+<td>Tokyo Disneyland</td>
+<td>201</td>
+<td>183</td>
+<td>91.0%</td>
+<td>86.3-94.3%</td>
+<td class="odds neg">-1017</td>
+</tr>
+<tr><td class="rank">11</td>
+<td>Crush's Coaster</td>
+<td>Disney Adventure World Paris</td>
+<td>208</td>
+<td>187</td>
+<td>89.9%</td>
+<td>85.1-93.3%</td>
+<td class="odds neg">-890</td>
+</tr>
+<tr><td class="rank">12</td>
+<td>Seven Dwarfs Mine Train</td>
+<td>Shanghai Disneyland</td>
+<td>178</td>
+<td>157</td>
+<td>88.2%</td>
+<td>82.6-92.2%</td>
+<td class="odds neg">-748</td>
+</tr>
+<tr><td class="rank">13</td>
+<td>Guardians of the Galaxy: Cosmic Rewind</td>
+<td>Epcot</td>
+<td>212</td>
+<td>181</td>
+<td>85.4%</td>
+<td>80.0-89.5%</td>
+<td class="odds neg">-584</td>
+</tr>
+<tr><td class="rank">14</td>
+<td>Raging Spirits</td>
+<td>Tokyo DisneySea</td>
+<td>187</td>
+<td>159</td>
+<td>85.0%</td>
+<td>79.2-89.4%</td>
+<td class="odds neg">-568</td>
+</tr>
+<tr><td class="rank">15</td>
+<td>Test Track</td>
+<td>Epcot</td>
+<td>212</td>
+<td>180</td>
+<td>84.9%</td>
+<td>79.5-89.1%</td>
+<td class="odds neg">-563</td>
+</tr>
+<tr><td class="rank">16</td>
+<td>Master Blaster</td>
+<td>Schlitterbahn New Braunfels</td>
+<td>37</td>
+<td>31</td>
+<td>83.8%</td>
+<td>68.9-92.3%</td>
+<td class="odds neg">-517</td>
+</tr>
+<tr><td class="rank">17</td>
+<td>AlpenFury</td>
+<td>Canada's Wonderland</td>
+<td>85</td>
+<td>70</td>
+<td>82.4%</td>
+<td>72.9-89.0%</td>
+<td class="odds neg">-467</td>
+</tr>
+<tr><td class="rank">18</td>
+<td>Radiator Springs Racers</td>
+<td>Disney California Adventure</td>
+<td>212</td>
+<td>174</td>
+<td>82.1%</td>
+<td>76.4-86.7%</td>
+<td class="odds neg">-458</td>
+</tr>
+<tr><td class="rank">19</td>
+<td>Rapunzel's Lantern Festival</td>
+<td>Tokyo DisneySea</td>
+<td>188</td>
+<td>149</td>
+<td>79.3%</td>
+<td>72.9-84.4%</td>
+<td class="odds neg">-382</td>
+</tr>
+<tr><td class="rank">20</td>
+<td>Tower of Terror</td>
+<td>Tokyo DisneySea</td>
+<td>212</td>
+<td>168</td>
+<td>79.2%</td>
+<td>73.3-84.2%</td>
+<td class="odds neg">-382</td>
+</tr>
+<tr><td class="rank">21</td>
+<td>TRON Lightcycle Power Run</td>
+<td>Shanghai Disneyland</td>
+<td>178</td>
+<td>137</td>
+<td>77.0%</td>
+<td>70.3-82.5%</td>
+<td class="odds neg">-334</td>
+</tr>
+<tr><td class="rank">22</td>
+<td>Mario Kart: Bowser's Challenge</td>
+<td>Epic Universe</td>
+<td>212</td>
+<td>162</td>
+<td>76.4%</td>
+<td>70.3-81.6%</td>
+<td class="odds neg">-324</td>
+</tr>
+<tr><td class="rank">23</td>
+<td>Maverick</td>
+<td>Cedar Point</td>
+<td>84</td>
+<td>60</td>
+<td>71.4%</td>
+<td>61.0-80.0%</td>
+<td class="odds neg">-250</td>
+</tr>
+<tr><td class="rank">24</td>
+<td>The Happy Ride with Baymax</td>
+<td>Tokyo Disneyland</td>
+<td>212</td>
+<td>150</td>
+<td>70.8%</td>
+<td>64.3-76.5%</td>
+<td class="odds neg">-242</td>
+</tr>
+<tr><td class="rank">25</td>
+<td>TRON Lightcycle / Run</td>
+<td>Magic Kingdom</td>
+<td>212</td>
+<td>143</td>
+<td>67.5%</td>
+<td>60.9-73.4%</td>
+<td class="odds neg">-207</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Epic Universe's Mine-Cart Madness went 206-for-206.</strong> Not "usually." Not "on weekends." Every single tracked operating day, the ride's full-day average wait was over an hour. It's the only attraction in a 1,207-ride dataset with a perfect record, and it's a family coaster in Super Nintendo World that carries a fraction of the riders Hagrid's does. Even the confidence interval can't find room for doubt: 98.2% at the low end.</p>
+<p>Also worth appreciating: <strong>five of the top 20 are at Tokyo DisneySea</strong>, a park whose reputation among enthusiasts is "the best on Earth." The data suggests everyone got the memo.</p>
+<p>Master Blaster is the one line to hold lightly. It has only 37 recorded days, being a water coaster at a seasonal water park, so its true rate could plausibly sit anywhere from 69% to 92%. Still a heavy favorite. Just a fuzzier one.</p>
+<hr />
+<h2>The Same Ride, Very Different Odds</h2>
+<p>The most actionable finding in the study: identical attractions carry wildly different odds depending on which park you ride them at.</p>
+<p><strong>1. Mario Kart</strong>
+- Universal Studios Japan (Koopa's Challenge): 98.1%, <strong>-5200</strong>
+- Epic Universe (Bowser's Challenge): 76.4%, <strong>-324</strong>
+- Universal Studios Hollywood (Bowser's Challenge): 24.1%, <strong>+316</strong></p>
+<p><strong>2. Harry Potter and the Forbidden Journey</strong>
+- Universal Studios Beijing: 36.3%, <strong>+175</strong>
+- Universal Studios Japan: 23.1%, <strong>+333</strong>
+- Islands of Adventure: 1.4%, <strong>+6967</strong>
+- Universal Studios Hollywood: 0.5%, <strong>+21100</strong></p>
+<p><strong>3. Flight of the Hippogriff</strong>
+- Universal Studios Japan: 47.2%, <strong>+112</strong>
+- Universal Studios Beijing: 18.6%, <strong>+438</strong>
+- Islands of Adventure: 17.5%, <strong>+473</strong>
+- Universal Studios Hollywood: 0.5%, <strong>+21100</strong></p>
+<p><strong>4. Seven Dwarfs Mine Train</strong>
+- Shanghai Disneyland: 88.2%, <strong>-748</strong>
+- Magic Kingdom: 16.0%, <strong>+524</strong></p>
+<p><strong>5. Tower of Terror</strong>
+- Tokyo DisneySea: 79.2%, <strong>-382</strong>
+- Disney's Hollywood Studios: 14.6%, <strong>+584</strong>
+- Disney Adventure World Paris: 4.2%, <strong>+2256</strong></p>
+<p><strong>6. Toy Story Mania</strong>
+- Tokyo DisneySea: 99.5%, <strong>-21100</strong>
+- Disney California Adventure (Midway Mania): 6.7%, <strong>+1392</strong>
+- Disney's Hollywood Studios: 4.2%, <strong>+2256</strong></p>
+<p><strong>7. Frozen Ever After</strong>
+- Tokyo DisneySea (Anna and Elsa's Frozen Journey): 99.4%, <strong>-17200</strong>
+- Disney Adventure World Paris: 57.9%, <strong>-138</strong>
+- Epcot: 21.0%, <strong>+376</strong>
+- Hong Kong Disneyland: 8.5%, <strong>+1078</strong></p>
+<p><strong>8. Soarin'</strong>
+- Tokyo DisneySea (Fantastic Flight): 99.5%, <strong>-21100</strong>
+- Shanghai (Soaring Over the Horizon): 53.9%, <strong>-117</strong>
+- Disney California Adventure: 21.4%, <strong>+367</strong>
+- Epcot (Across America): 6.4%, <strong>+1462</strong></p>
+<p><strong>9. Star Wars: Rise of the Resistance</strong>
+- Disneyland: 38.3%, <strong>+161</strong>
+- Disney's Hollywood Studios: 29.2%, <strong>+242</strong></p>
+<p>The Hollywood pattern is the one to underline. Universal Studios Hollywood runs the same Wizarding World rides as Orlando and Osaka, and its Forbidden Journey averaged over an hour exactly <em>once</em> in 212 days. Same ride, same movie, a rounding error instead of a half-day.</p>
+<hr />
+<h2>Rides With The Lowest Probability Of An Hour+ Wait</h2>
+<p>Famous, heavily ridden attractions that never once posted a 60-plus-minute daily average.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ride</th>
+<th>Park</th>
+<th>Days tracked</th>
+<th>Days over 60</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="rank">1</td>
+<td>Peter Pan's Flight</td>
+<td>Magic Kingdom</td>
+<td>212</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">2</td>
+<td>Peter Pan's Flight</td>
+<td>Disneyland</td>
+<td>212</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">3</td>
+<td>Big Thunder Mountain Railroad</td>
+<td>Disneyland</td>
+<td>212</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">4</td>
+<td>Millennium Falcon: Smugglers Run</td>
+<td>Disneyland</td>
+<td>212</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">5</td>
+<td>Pirates of the Caribbean</td>
+<td>Magic Kingdom</td>
+<td>211</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">6</td>
+<td>Jungle Cruise</td>
+<td>Magic Kingdom</td>
+<td>211</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">7</td>
+<td>Haunted Mansion</td>
+<td>Magic Kingdom</td>
+<td>210</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">8</td>
+<td>Star Wars Hyperspace Mountain</td>
+<td>Disneyland Park Paris</td>
+<td>204</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">9</td>
+<td>Pirates of the Caribbean</td>
+<td>Tokyo Disneyland</td>
+<td>174</td>
+<td>0</td>
+</tr>
+<tr><td class="rank">10</td>
+<td>Sindbad's Storybook Voyage</td>
+<td>Tokyo DisneySea</td>
+<td>167</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Be clear about what this does and doesn't say. Peter Pan's Flight absolutely hits 60 minutes on a summer afternoon. Anyone who has stood in that Fantasyland switchback knows it. What never happened, across 424 combined days at two parks, is the line staying that bad <em>all day</em>. On these rides, the hour-long wait is a window you can avoid. On Mine-Cart Madness, it's the operating condition.</p>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var PAGE_SIZE = 10;
+  var MIN_ROWS  = 14; // only paginate tables longer than this
+
+  document.querySelectorAll('table').forEach(function (table, tIdx) {
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+      return th.textContent.trim();
+    });
+    var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+
+    // label every cell so the mobile stacked view has field names
+    rows.forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) {
+        if (heads[i] && heads[i] !== '#') td.setAttribute('data-label', heads[i]);
+        else if (heads[i] === '#') td.setAttribute('data-label', 'Rank');
+      });
+    });
+
+    // wrap
+    var block = document.createElement('div');
+    block.className = 'table-block';
+    table.parentNode.insertBefore(block, table);
+    block.appendChild(table);
+
+    if (rows.length <= MIN_ROWS) return;
+
+    var pages = Math.ceil(rows.length / PAGE_SIZE);
+    var page = 0;
+    var showAll = false;
+
+    var pager = document.createElement('div');
+    pager.className = 'pager';
+    pager.innerHTML =
+      '<div class="pager-count"></div>' +
+      '<div class="pager-controls">' +
+        '<button class="pager-btn prev" type="button" aria-label="Previous rows">&#8249;</button>' +
+        '<div class="pager-dots"></div>' +
+        '<button class="pager-btn next" type="button" aria-label="Next rows">&#8250;</button>' +
+      '</div>' +
+      '<button class="pager-all" type="button"></button>';
+    block.appendChild(pager);
+
+    var count = pager.querySelector('.pager-count');
+    var prev  = pager.querySelector('.prev');
+    var next  = pager.querySelector('.next');
+    var dots  = pager.querySelector('.pager-dots');
+    var allBtn = pager.querySelector('.pager-all');
+
+    for (var p = 0; p < pages; p++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'pager-dot';
+      dot.setAttribute('aria-label', 'Rows ' + (p * PAGE_SIZE + 1) + ' onward');
+      dot.dataset.page = p;
+      dots.appendChild(dot);
+    }
+
+    function render() {
+      rows.forEach(function (tr, i) {
+        var onPage = i >= page * PAGE_SIZE && i < (page + 1) * PAGE_SIZE;
+        tr.hidden = showAll ? false : !onPage;
+      });
+      var from = page * PAGE_SIZE + 1;
+      var to = Math.min((page + 1) * PAGE_SIZE, rows.length);
+      count.innerHTML = showAll
+        ? 'Showing all <b>' + rows.length + '</b>'
+        : 'Showing <b>' + from + '-' + to + '</b> of <b>' + rows.length + '</b>';
+      prev.disabled = showAll || page === 0;
+      next.disabled = showAll || page === pages - 1;
+      dots.style.display = showAll ? 'none' : 'flex';
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        d.setAttribute('aria-current', String(i === page));
+      });
+      allBtn.textContent = showAll ? 'Paginate' : 'Show all ' + rows.length;
+    }
+
+    prev.addEventListener('click', function () { if (page > 0) { page--; render(); } });
+    next.addEventListener('click', function () { if (page < pages - 1) { page++; render(); } });
+    dots.addEventListener('click', function (e) {
+      var d = e.target.closest('.pager-dot');
+      if (!d) return;
+      page = Number(d.dataset.page); render();
+    });
+    allBtn.addEventListener('click', function () { showAll = !showAll; page = 0; render(); });
+
+    // left/right arrow keys when the table block has focus
+    block.tabIndex = 0;
+    block.setAttribute('role', 'group');
+    block.addEventListener('keydown', function (e) {
+      if (showAll) return;
+      if (e.key === 'ArrowRight' && page < pages - 1) { page++; render(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft'  && page > 0)         { page--; render(); e.preventDefault(); }
+    });
+
+    render();
+  });
+});
+</script>
+</body>
+</html>
